@@ -25,8 +25,7 @@ async function updatePatients(storage_only = true) {
         console.log(`updatePatients - requesting mapping...`);
 
         const normalize_pnr = normalizePnr(pnr);
-        // TODO set real value for prod
-        const response = await chrome.runtime.sendMessage({ patient: normalize_pnr, prod: true, storage_only: storage_only });
+        const response = await chrome.runtime.sendMessage({ patient: normalize_pnr, prod: prod, storage_only: storage_only });
 
         console.log("updatePatients - decorating...");
 
